@@ -41,3 +41,21 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Gradle
+.gradle/
+android/.gradle/
+
+# Firebase
+firebase-debug.log
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+macos/Pods/
+
+# Cursor / VS Code local settings
+.vscode/
+
+# Generated files
+coverage/
