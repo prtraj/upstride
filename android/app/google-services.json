@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "745937398333",
+    "project_id": "upstride-app-e5c06",
+    "storage_bucket": "upstride-app-e5c06.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:745937398333:android:e2df63e87196fbccdf5854",
+        "android_client_info": {
+          "package_name": "com.example.squash_journey"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFe8L0u0xzFJnH-LgwnLKMlwgGOe6qy00"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
