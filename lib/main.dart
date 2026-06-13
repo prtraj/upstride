@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'firebase_options.dart';
 import 'screens/role_selector_screen.dart';
 import 'widgets/app_ui.dart';
+import 'screens/login_screen.dart';
+import 'screens/auth_gate_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +34,7 @@ class SquashJourneyApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: AppColors.cream,
       ),
-      home: const RoleSelectorScreen(),
+      home: const AuthGateScreen(),
     );
   }
 }
