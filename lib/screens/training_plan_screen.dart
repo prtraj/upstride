@@ -86,8 +86,14 @@ class _TrainingPlanScreenState extends State<TrainingPlanScreen> {
   void initState() {
     super.initState();
 
-    final plan = widget.existingPlan ?? AppDataService.currentTrainingPlan;
+    final plan = widget.existingPlan ??
+        AppDataService.todayTrainingPlan ??
+        AppDataService.defaultTrainingPlan;
     selectedTrainingDate = plan.trainingDateTime;
+    selectedTime = TimeOfDay(
+      hour: plan.trainingDateTime.hour,
+      minute: plan.trainingDateTime.minute,
+    );
 
     themeController =
         TextEditingController(text: plan.trainingTheme);
@@ -294,9 +300,8 @@ GestureDetector(
     );
   }
 
-  void _savePlan() {
-    AppDataService.saveTrainingPlan(
-    TrainingPlan(
+  Future<void> _savePlan() async {
+    final plan = TrainingPlan(
       coachName: 'Coach Suraj',  
       trainingDateTime: DateTime(
   selectedTrainingDate.year,
@@ -313,9 +318,12 @@ GestureDetector(
       fitness: selectedFitness.toList(),
       trainingFocus: focusController.text,
       coachNotes: notesController.text,
-    )
     );
 
-    Navigator.pop(context, true);
+    await AppDataService.saveTrainingPlan(plan);
+
+    if (mounted) {
+      Navigator.pop(context, true);
+    }
   }
 }

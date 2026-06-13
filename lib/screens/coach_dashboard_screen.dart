@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../services/app_data_service.dart';
 import '../widgets/app_ui.dart';
-import '../widgets/training_date_badge.dart';
-import 'champion_progress_detail_screen.dart';
-import 'goal_setting_screen.dart';
-import 'journal_screen.dart';
 import 'kid_reflection_detail_screen.dart';
+import 'training_feedback_screen.dart';
+import 'training_plan_screen.dart';
+import 'journal_screen.dart';
 import 'match_result_screen.dart';
 import 'progress_screen.dart';
-import 'training_feedback_screen.dart';
+import 'champion_progress_detail_screen.dart';
+import 'goal_setting_screen.dart';
+import 'training_plan_detail_screen.dart';
 import 'training_plan_history_screen.dart';
-import 'training_plan_screen.dart';
+import '../widgets/training_date_badge.dart';
 
 class CoachDashboardScreen extends StatefulWidget {
   const CoachDashboardScreen({super.key});
@@ -22,21 +23,39 @@ class CoachDashboardScreen extends StatefulWidget {
 
 class _CoachDashboardScreenState extends State<CoachDashboardScreen> {
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-
-    Future.microtask(() {
-      if (mounted) {
-        setState(() {});
-      }
-    });
+  void initState() {
+    super.initState();
+    _loadTrainingPlans();
   }
 
+  Future<void> _loadTrainingPlans() async {
+    await AppDataService.loadTrainingPlansFromFirestore();
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+    String _timeRange(DateTime start, int durationMinutes) {
+  final end = start.add(Duration(minutes: durationMinutes));
+  return '${_formatTime(start)} – ${_formatTime(end)}';
+}
+
+String _formatTime(DateTime dateTime) {
+  final hour = dateTime.hour;
+  final minute = dateTime.minute.toString().padLeft(2, '0');
+  final suffix = hour >= 12 ? 'PM' : 'AM';
+  final displayHour = hour == 0 ? 12 : hour > 12 ? hour - 12 : hour;
+
+  return '$displayHour:$minute $suffix';
+}
   @override
   Widget build(BuildContext context) {
     final latestReflection = AppDataService.latestReflection;
-    final todayPlan = AppDataService.todayTrainingPlan;
+    final trainingPlan = AppDataService.currentTrainingPlan;
     final championCurrentLevel = AppDataService.championCurrentLevel;
+    final todayPlan = AppDataService.todayTrainingPlan;
+
+
 
     return Scaffold(
       backgroundColor: AppColors.cream,
@@ -58,22 +77,23 @@ class _CoachDashboardScreenState extends State<CoachDashboardScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _StudentJourneyCard(
-                levelName: championCurrentLevel.level.name,
+                levelName: AppDataService.championCurrentLevel.level.name,
                 points: AppDataService.totalPoints,
-                targetPoints: championCurrentLevel.level.requiredPoints,
+                targetPoints: AppDataService.championCurrentLevel.level.requiredPoints,
                 matchWins: AppDataService.matchWins,
-                targetMatchWins: championCurrentLevel.level.requiredMatchWins,
-                tournamentGoal: championCurrentLevel.level.requiredTournamentGoal ??
-                    'Complete level goals',
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const ChampionProgressDetailScreen(),
-                    ),
-                  );
-                },
-              ),
+                targetMatchWins: AppDataService.championCurrentLevel.level.requiredMatchWins,
+                tournamentGoal:
+                    AppDataService.championCurrentLevel.level.requiredTournamentGoal ??
+                        'Complete level goals',
+                        onTap: () {
+                            Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (_) => const ChampionProgressDetailScreen(),
+                            ),
+                            );
+                        },
+                ),
               const SizedBox(height: 16),
 
               if (latestReflection != null) ...[
@@ -116,38 +136,7 @@ class _CoachDashboardScreenState extends State<CoachDashboardScreen> {
                           builder: (_) => const TrainingPlanScreen(),
                         ),
                       );
-
-                      if (mounted) setState(() {});
-                    },
-                  ),
-                  _QuickActionTile(
-                    icon: Icons.flag_rounded,
-                    title: 'Set\nGoals',
-                    color: Colors.orange,
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const GoalSettingScreen(),
-                        ),
-                      );
-
-                      if (mounted) setState(() {});
-                    },
-                  ),
-                  _QuickActionTile(
-                    icon: Icons.emoji_events_rounded,
-                    title: 'Match\nResult',
-                    color: Colors.blue,
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const MatchResultScreen(),
-                        ),
-                      );
-
-                      if (mounted) setState(() {});
+                      await _loadTrainingPlans();
                     },
                   ),
                   _QuickActionTile(
@@ -161,73 +150,163 @@ class _CoachDashboardScreenState extends State<CoachDashboardScreen> {
                           builder: (_) => const TrainingFeedbackScreen(),
                         ),
                       );
-
-                      if (mounted) setState(() {});
+                      if (mounted) {
+    setState(() {});
+  }
                     },
                   ),
+                  _QuickActionTile(
+                    icon: Icons.emoji_events_rounded,
+                    title: 'Match\nResult',
+                    color: Colors.blue,
+                    onTap: () async {
+                        await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                            builder: (_) => const MatchResultScreen(),
+                            ),
+                        );
+                        if (mounted) {
+    setState(() {});
+  }
+                        },
+                   ),
+                  _QuickActionTile(
+                    icon: Icons.flag_rounded,
+                    title: 'Set\nGoals',
+                    color: Colors.orange,
+                    onTap: () async {
+                        await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const GoalSettingScreen(),
+                        ),
+                        );
+                        if (mounted) {
+    setState(() {});
+  }
+                    },
+                    ),
                   _QuickActionTile(
                     icon: Icons.bar_chart_rounded,
                     title: 'View\nProgress',
                     color: Colors.deepPurple,
                     onTap: () {
-                      Navigator.push(
+                    Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const ProgressScreen(),
+                        builder: (_) => const ProgressScreen(),
                         ),
-                      );
+                    );
                     },
                   ),
                   _QuickActionTile(
                     icon: Icons.book_rounded,
-                    title: 'Training\nJournal',
+                    title: 'View\nJournal',
                     color: Colors.indigo,
                     onTap: () {
-                      Navigator.push(
+                        Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const JournalScreen(),
+                            builder: (_) => const JournalScreen(),
                         ),
-                      );
+                        );
                     },
                   ),
                 ],
               ),
 
+     
+
               const SizedBox(height: 16),
+              GestureDetector(
+  onTap: () async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const TrainingPlanHistoryScreen(),
+      ),
+    );
+    await _loadTrainingPlans();
+  },
+  child: RoundedCard(
+    padding: const EdgeInsets.all(14),
+    child: Row(
+      children: [
+        TrainingDateBadge(
+        date: todayPlan?.trainingDateTime ?? DateTime.now(),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const CapsLabel(text: 'Upcoming Training Plan'),
+              const SizedBox(height: 6),
 
-              _UpcomingPlanDashboardCard(
-                todayPlan: todayPlan,
-                onOpenHistory: () async {
-                  await Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const TrainingPlanHistoryScreen(),
-                    ),
-                  );
-
-                  if (mounted) setState(() {});
-                },
+            Text(
+              todayPlan?.trainingTheme ?? 'No plan for today',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 17,
+                  ),
+            ),
+              const SizedBox(height: 4),
+              Text(
+              todayPlan == null
+    ? 'Create or view planned days'
+    : '${_timeRange(todayPlan.trainingDateTime, todayPlan.durationMinutes)}  •  Focus: ${todayPlan.trainingFocus}',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                  ),
               ),
+    
+
+
+const SizedBox(height: 8),
+GestureDetector(
+  onTap: () async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const TrainingPlanHistoryScreen(),
+      ),
+    );
+    await _loadTrainingPlans();
+  },
+  child: const Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        'View all plans',
+        style: TextStyle(
+          color: AppColors.primary,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
+      SizedBox(width: 4),
+      Icon(
+        Icons.chevron_right_rounded,
+        color: AppColors.primary,
+        size: 18,
+      ),
+    ],
+  ),
+),
+            ],
+          ),
+        ),
+      ],
+    ),
+  ),
+),
+          
             ],
           ),
         ),
       ),
     );
-  }
-
-  String _timeRange(DateTime start, int durationMinutes) {
-    final end = start.add(Duration(minutes: durationMinutes));
-    return '${_formatTime(start)} – ${_formatTime(end)}';
-  }
-
-  String _formatTime(DateTime dateTime) {
-    final hour = dateTime.hour;
-    final minute = dateTime.minute.toString().padLeft(2, '0');
-    final suffix = hour >= 12 ? 'PM' : 'AM';
-    final displayHour = hour == 0 ? 12 : hour > 12 ? hour - 12 : hour;
-
-    return '$displayHour:$minute $suffix';
   }
 }
 
@@ -353,19 +432,17 @@ class _StudentJourneyCard extends StatelessWidget {
                 ),
               ],
             ),
-            if (tournamentGoal.isNotEmpty) ...[
-              const SizedBox(height: 14),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  tournamentGoal,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                  ),
+            const SizedBox(height: 14),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                tournamentGoal,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-            ],
+            ),
           ],
         ),
       ),
@@ -432,93 +509,6 @@ class _KidReflectionAlertCard extends StatelessWidget {
   }
 }
 
-class _UpcomingPlanDashboardCard extends StatelessWidget {
-  const _UpcomingPlanDashboardCard({
-    required this.todayPlan,
-    required this.onOpenHistory,
-  });
-
-  final dynamic todayPlan;
-  final VoidCallback onOpenHistory;
-
-  @override
-  Widget build(BuildContext context) {
-    return RoundedCard(
-      padding: const EdgeInsets.all(14),
-      child: Row(
-        children: [
-          TrainingDateBadge(
-            date: todayPlan?.trainingDateTime ?? DateTime.now(),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const CapsLabel(text: 'Upcoming Training Plan'),
-                const SizedBox(height: 6),
-                Text(
-                  todayPlan?.trainingTheme ?? 'No plan for today',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 17,
-                      ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  todayPlan == null
-                      ? 'Create or view planned days'
-                      : '${_timeRange(todayPlan.trainingDateTime, todayPlan.durationMinutes)}  •  Focus: ${todayPlan.trainingFocus}',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
-                      ),
-                ),
-                const SizedBox(height: 8),
-                GestureDetector(
-                  onTap: onOpenHistory,
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'View all plans',
-                        style: TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                      SizedBox(width: 4),
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        color: AppColors.primary,
-                        size: 18,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _timeRange(DateTime start, int durationMinutes) {
-    final end = start.add(Duration(minutes: durationMinutes));
-    return '${_formatTime(start)} – ${_formatTime(end)}';
-  }
-
-  String _formatTime(DateTime dateTime) {
-    final hour = dateTime.hour;
-    final minute = dateTime.minute.toString().padLeft(2, '0');
-    final suffix = hour >= 12 ? 'PM' : 'AM';
-    final displayHour = hour == 0 ? 12 : hour > 12 ? hour - 12 : hour;
-
-    return '$displayHour:$minute $suffix';
-  }
-}
-
 class _QuickActionTile extends StatelessWidget {
   const _QuickActionTile({
     required this.icon,
@@ -534,6 +524,7 @@ class _QuickActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return RoundedCard(
       padding: const EdgeInsets.all(10),
       child: InkWell(

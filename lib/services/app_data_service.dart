@@ -1,3 +1,4 @@
+import '../data/repositories/training_plan_repository.dart';
 import '../models/badge_award.dart';
 import '../models/champion_level.dart';
 import '../models/journal_item.dart';
@@ -9,59 +10,54 @@ import '../models/training_goal.dart';
 import '../models/training_plan.dart';
 
 class AppDataService {
+  static const String demoChildId = 'praneetha_demo';
+
+  static final TrainingPlanRepository _trainingPlanRepository =
+      TrainingPlanRepository();
+
   static List<TrainingFeedback> feedbackHistory = [];
   static List<KidReflection> reflectionHistory = [];
   static List<MatchResult> matchResults = [];
   static List<SkillAssessment> skillAssessments = [];
-
-  static final List<TrainingPlan> trainingPlanHistory = [];
+  static List<TrainingPlan> trainingPlanHistory = [];
 
   static TrainingGoal? weeklyGoal;
   static TrainingGoal? monthlyGoal;
 
-  static const List<String> squashSkills = [
-    'Footwork / Movement',
-    'Recovery to T',
-    'Short Accuracy',
-    'Backhand Consistency',
-    'Forehand Consistency',
-    'Match Awareness',
-  ];
+  static TrainingPlan currentTrainingPlan = defaultTrainingPlan;
+
+  static TrainingPlan get defaultTrainingPlan => TrainingPlan(
+        coachName: 'Coach Suraj',
+        trainingDateTime: DateTime.now(),
+        durationMinutes: 60,
+        trainingTheme: 'Movement & Recovery',
+        warmups: const [
+          'Dynamic Stretch',
+          'Ghosting',
+        ],
+        drills: const [
+          'Recovery to T',
+          'Backhand Drives',
+        ],
+        matchPlay: const [
+          'Conditioned Game',
+        ],
+        fitness: const [
+          'Agility',
+        ],
+        trainingFocus: 'Quick Recovery',
+        coachNotes: 'Focus on quick recovery, low stance and balance.',
+      );
 
   static List<BadgeAward> badgeHistory = [
     BadgeAward(
       badgeName: 'Focus Master',
-      emoji: '🎯',
+      emoji: '🔥',
       awardedBy: 'Coach Suraj',
       awardedDate: DateTime.now().subtract(const Duration(days: 2)),
       reason: 'Excellent focus during drills and match play.',
     ),
   ];
-
-  /// Fallback/default plan used only by create/edit screens before any plan is saved.
-  /// Dashboard and history should use todayTrainingPlan/trainingPlanHistory instead.
-  static TrainingPlan currentTrainingPlan = TrainingPlan(
-    coachName: 'Coach Suraj',
-    trainingDateTime: DateTime.now(),
-    durationMinutes: 60,
-    trainingTheme: 'Movement & Recovery',
-    warmups: [
-      'Dynamic Stretch',
-      'Ghosting',
-    ],
-    drills: [
-      'Recovery to T',
-      'Backhand Drives',
-    ],
-    matchPlay: [
-      'Conditioned Game',
-    ],
-    fitness: [
-      'Agility',
-    ],
-    trainingFocus: 'Quick Recovery',
-    coachNotes: 'Focus on quick recovery, low stance and balance.',
-  );
 
   static const List<ChampionLevel> championLevels = [
     ChampionLevel(
@@ -100,11 +96,97 @@ class AppDataService {
     ),
   ];
 
+  static const List<String> squashSkills = [
+    'Footwork / Movement',
+    'Recovery to T',
+    'Short Accuracy',
+    'Backhand Consistency',
+    'Forehand Consistency',
+    'Match Awareness',
+  ];
+
+  static Future<void> loadTrainingPlansFromFirestore() async {
+    try {
+      final plans = await _trainingPlanRepository.getTrainingPlans(
+        childId: demoChildId,
+      );
+      trainingPlanHistory = plans;
+      final today = todayTrainingPlan;
+      if (today != null) {
+        currentTrainingPlan = today;
+      } else if (plans.isNotEmpty) {
+        currentTrainingPlan = plans.last;
+      }
+    } catch (error) {
+      // Keep local data if Firestore is unavailable during development.
+      // ignore: avoid_print
+      print('Failed to load training plans from Firestore: $error');
+    }
+  }
+
+  static Future<void> saveTrainingPlan(TrainingPlan plan) async {
+    currentTrainingPlan = plan;
+
+    final index = trainingPlanHistory.indexWhere(
+      (existing) => isSameDate(
+        existing.trainingDateTime,
+        plan.trainingDateTime,
+      ),
+    );
+
+    if (index >= 0) {
+      trainingPlanHistory[index] = plan;
+    } else {
+      trainingPlanHistory.add(plan);
+    }
+
+    try {
+      await _trainingPlanRepository.saveTrainingPlan(
+        childId: demoChildId,
+        plan: plan,
+      );
+    } catch (error) {
+      // Local save is already done. Firestore can be retried later.
+      // ignore: avoid_print
+      print('Failed to save training plan to Firestore: $error');
+    }
+  }
+
   static bool isSameDate(DateTime a, DateTime b) {
     return a.year == b.year && a.month == b.month && a.day == b.day;
   }
 
   static bool _isSameDay(DateTime a, DateTime b) => isSameDate(a, b);
+
+  static TrainingPlan? get todayTrainingPlan {
+    final today = DateTime.now();
+
+    final plans = trainingPlanHistory
+        .where((plan) => isSameDate(plan.trainingDateTime, today))
+        .toList()
+      ..sort((a, b) => b.trainingDateTime.compareTo(a.trainingDateTime));
+
+    if (plans.isEmpty) return null;
+    return plans.first;
+  }
+
+  static List<TrainingPlan> get sortedTrainingPlans {
+    final plans = [...trainingPlanHistory];
+
+    plans.sort((a, b) {
+      final today = DateTime.now();
+
+      final aIsToday = isSameDate(a.trainingDateTime, today);
+      final bIsToday = isSameDate(b.trainingDateTime, today);
+
+      if (aIsToday && !bIsToday) return -1;
+      if (!aIsToday && bIsToday) return 1;
+
+      return a.trainingDateTime.compareTo(b.trainingDateTime);
+    });
+
+    return plans;
+  }
 
   static int get totalPoints {
     return feedbackHistory.fold<int>(
@@ -117,32 +199,7 @@ class AppDataService {
     return matchResults.where((m) => m.result == 'Won').length;
   }
 
-  static TrainingFeedback? get latestFeedback {
-    if (feedbackHistory.isEmpty) return null;
-    return feedbackHistory.last;
-  }
-
-  static KidReflection? get latestReflection {
-    if (reflectionHistory.isEmpty) return null;
-    return reflectionHistory.last;
-  }
-
-  static BadgeAward? get latestBadge {
-    if (badgeHistory.isEmpty) return null;
-    return badgeHistory.last;
-  }
-
-  static SkillAssessment? get latestSkillAssessment {
-    if (skillAssessments.isEmpty) return null;
-
-    final sorted = [...skillAssessments]
-      ..sort((a, b) => b.assessedAt.compareTo(a.assessedAt));
-
-    return sorted.first;
-  }
-
   static bool get hasReachedQuarterFinalsInSrfi {
-    // For now static false. Later this comes from match/tournament result BE.
     return false;
   }
 
@@ -215,56 +272,17 @@ class AppDataService {
     return levels.last;
   }
 
-  /// Backward-compatible alias. Prefer championCurrentLevel.
-  static ChampionLevelProgress get currentChampionLevel => championCurrentLevel;
+  static SkillAssessment? get latestSkillAssessment {
+    if (skillAssessments.isEmpty) return null;
 
-  static TrainingPlan? get todayTrainingPlan {
-    final today = DateTime.now();
+    final sorted = [...skillAssessments]
+      ..sort((a, b) => b.assessedAt.compareTo(a.assessedAt));
 
-    final plans = trainingPlanHistory
-        .where((plan) => isSameDate(plan.trainingDateTime, today))
-        .toList()
-      ..sort((a, b) => b.trainingDateTime.compareTo(a.trainingDateTime));
-
-    if (plans.isEmpty) return null;
-
-    return plans.first;
+    return sorted.first;
   }
 
-  /// Backward-compatible alias. Prefer todayTrainingPlan.
-  static TrainingPlan? get todaysTrainingPlan => todayTrainingPlan;
-
-  static List<TrainingPlan> get sortedTrainingPlans {
-    final plans = [...trainingPlanHistory];
-
-    plans.sort((a, b) {
-      final today = DateTime.now();
-
-      final aIsToday = isSameDate(a.trainingDateTime, today);
-      final bIsToday = isSameDate(b.trainingDateTime, today);
-
-      if (aIsToday && !bIsToday) return -1;
-      if (!aIsToday && bIsToday) return 1;
-
-      return a.trainingDateTime.compareTo(b.trainingDateTime);
-    });
-
-    return plans;
-  }
-
-  static void saveTrainingPlan(TrainingPlan plan) {
-    final index = trainingPlanHistory.indexWhere(
-      (existing) => isSameDate(
-        existing.trainingDateTime,
-        plan.trainingDateTime,
-      ),
-    );
-
-    if (index >= 0) {
-      trainingPlanHistory[index] = plan;
-    } else {
-      trainingPlanHistory.add(plan);
-    }
+  static void saveSkillAssessment(SkillAssessment assessment) {
+    skillAssessments.add(assessment);
   }
 
   static void saveTrainingGoal(TrainingGoal goal) {
@@ -277,10 +295,6 @@ class AppDataService {
 
   static void saveMatchResult(MatchResult matchResult) {
     matchResults.add(matchResult);
-  }
-
-  static void saveSkillAssessment(SkillAssessment assessment) {
-    skillAssessments.add(assessment);
   }
 
   static void saveOrReplaceTodayReflection(KidReflection reflection) {
@@ -317,6 +331,21 @@ class AppDataService {
     } else {
       badgeHistory.add(badge);
     }
+  }
+
+  static BadgeAward? get latestBadge {
+    if (badgeHistory.isEmpty) return null;
+    return badgeHistory.last;
+  }
+
+  static KidReflection? get latestReflection {
+    if (reflectionHistory.isEmpty) return null;
+    return reflectionHistory.last;
+  }
+
+  static TrainingFeedback? get latestFeedback {
+    if (feedbackHistory.isEmpty) return null;
+    return feedbackHistory.last;
   }
 
   static List<JournalItem> get journalItems {
@@ -369,6 +398,7 @@ class AppDataService {
         ),
       );
     }
+
 
     items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return items;

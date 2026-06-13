@@ -16,6 +16,18 @@ class TrainingPlanHistoryScreen extends StatefulWidget {
 
 class _TrainingPlanHistoryScreenState extends State<TrainingPlanHistoryScreen> {
   @override
+  void initState() {
+    super.initState();
+    _loadTrainingPlans();
+  }
+
+  Future<void> _loadTrainingPlans() async {
+    await AppDataService.loadTrainingPlansFromFirestore();
+    if (mounted) {
+      setState(() {});
+    }
+  }
+  @override
   Widget build(BuildContext context) {
     final today = DateTime.now();
 
@@ -98,12 +110,12 @@ class _TrainingPlanHistoryScreenState extends State<TrainingPlanHistoryScreen> {
     final updated = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => TrainingPlanDetailScreen(plan: plan, canEdit: true,),
+        builder: (_) => TrainingPlanDetailScreen(plan: plan, canEdit: true),
       ),
     );
 
     if (updated == true && mounted) {
-      setState(() {});
+      await _loadTrainingPlans();
     }
   }
 }

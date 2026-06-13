@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/training_plan.dart';
 import '../widgets/app_ui.dart';
 import 'training_plan_screen.dart';
@@ -16,36 +17,36 @@ class TrainingPlanDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        bottomNavigationBar: canEdit ? SafeArea(
-  child: Padding(
-    padding: const EdgeInsets.all(16),
-    child: ElevatedButton.icon(
-      onPressed: () async {
-        final updated = await Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => TrainingPlanScreen(
-              existingPlan: plan,
-            ),
-          ),
-        );
-
-     
-    if (updated == true && context.mounted) {
-    Navigator.pop(context, true);
-  }
-  
-      },
-      icon: const Icon(Icons.edit_rounded),
-      label: const Text('Edit Plan'),
-    ),
-  ),
-) : null,
       backgroundColor: AppColors.cream,
       appBar: AppBar(
         backgroundColor: AppColors.cream,
         title: const Text('Training Plan'),
       ),
+      bottomNavigationBar: canEdit
+          ? SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: ElevatedButton.icon(
+                  onPressed: () async {
+                    final updated = await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => TrainingPlanScreen(
+                          existingPlan: plan,
+                        ),
+                      ),
+                    );
+
+                    if (updated == true && context.mounted) {
+                      Navigator.pop(context, true);
+                    }
+                  },
+                  icon: const Icon(Icons.edit_rounded),
+                  label: const Text('Edit Plan'),
+                ),
+              ),
+            )
+          : null,
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.screen),
         child: Column(
@@ -62,6 +63,14 @@ class TrainingPlanDetailScreen extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w900,
                         ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _timeRange(plan.trainingDateTime, plan.durationMinutes),
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(height: 20),
                   _section('Warm-up', plan.warmups),
@@ -93,9 +102,25 @@ class TrainingPlanDetailScreen extends StatelessWidget {
         children: [
           CapsLabel(text: title),
           const SizedBox(height: 6),
-          ...items.map((e) => Text('• $e')),
+          if (items.isEmpty)
+            const Text('Not added')
+          else
+            ...items.map((e) => Text('• $e')),
         ],
       ),
     );
+  }
+
+  String _timeRange(DateTime start, int durationMinutes) {
+    final end = start.add(Duration(minutes: durationMinutes));
+    return '${_formatTime(start)} – ${_formatTime(end)}';
+  }
+
+  String _formatTime(DateTime dateTime) {
+    final hour = dateTime.hour;
+    final minute = dateTime.minute.toString().padLeft(2, '0');
+    final suffix = hour >= 12 ? 'PM' : 'AM';
+    final displayHour = hour == 0 ? 12 : hour > 12 ? hour - 12 : hour;
+    return '$displayHour:$minute $suffix';
   }
 }
