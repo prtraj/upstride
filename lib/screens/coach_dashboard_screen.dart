@@ -425,12 +425,11 @@ class _StudentJourneyCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const EmojiBadge(
-                  emoji: '👧',
-                  size: 60,
-                  fontSize: 34,
-                  backgroundColor: Colors.white,
-                ),
+                const _AvatarImage(
+            assetPath: 'assets/images/praneetha_avatar.png',
+            fallbackEmoji: '👧',
+            size: 72,
+          ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(

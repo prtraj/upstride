@@ -34,7 +34,8 @@ class SquashJourneyApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: AppColors.cream,
       ),
-      home: const AuthGateScreen(),
+      //home: const AuthGateScreen(),
+      home: const RoleSelectorScreen(),
     );
   }
 }

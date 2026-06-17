@@ -15,8 +15,7 @@ class TrainingFeedbackDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SkillAssessment? assessment =
-        AppDataService.latestSkillAssessment;
+    final assessment = feedback.skillAssessment;
 
     return Scaffold(
       backgroundColor: AppColors.cream,
@@ -93,10 +92,10 @@ class TrainingFeedbackDetailScreen extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Row(
         children: [
-          const EmojiBadge(
-            emoji: '👨‍🏫',
-            size: 54,
-            fontSize: 28,
+          const _AvatarImage(
+            assetPath: 'assets/images/coach_suraj_avatar.png',
+            fallbackEmoji: '👨‍🏫',
+            size: 62,
           ),
 
           const SizedBox(width: 12),
@@ -329,6 +328,51 @@ class TrainingFeedbackDetailScreen extends StatelessWidget {
                 : feedback.coachComments,
           ),
         ],
+      ),
+    );
+  }
+}
+class _AvatarImage extends StatelessWidget {
+  const _AvatarImage({
+    required this.assetPath,
+    required this.fallbackEmoji,
+    required this.size,
+  });
+
+  final String assetPath;
+  final String fallbackEmoji;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.white,
+        border: Border.all(color: Colors.white, width: 4),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.12),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: ClipOval(
+        child: Image.asset(
+          assetPath,
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) {
+            return Center(
+              child: Text(
+                fallbackEmoji,
+                style: TextStyle(fontSize: size * 0.48),
+              ),
+            );
+          },
+        ),
       ),
     );
   }

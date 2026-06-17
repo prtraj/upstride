@@ -2,20 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../services/app_data_service.dart';
 import '../widgets/app_ui.dart';
+import '../data/badge_catalog.dart';
 
 class RewardsBadgesScreen extends StatelessWidget {
   const RewardsBadgesScreen({super.key});
 
-  static const allBadges = [
-    {'name': 'Consistency King', 'emoji': '🗓️'},
-    {'name': 'Streak Star', 'emoji': '⭐'},
-    {'name': 'Hard Worker', 'emoji': '🏋️'},
-    {'name': 'First 100 Points', 'emoji': '💯'},
-    {'name': 'Focus Master', 'emoji': '🎯'},
-    {'name': 'Match Winner', 'emoji': '🏆'},
-    {'name': 'Recovery Star', 'emoji': '⚡'},
-    {'name': 'Champion Mindset', 'emoji': '🌟'},
-  ];
+ 
 
   @override
   Widget build(BuildContext context) {
@@ -45,13 +37,6 @@ class RewardsBadgesScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: const [
                 CapsLabel(text: 'Badges'),
-                Text(
-                  'View All',
-                  style: TextStyle(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
               ],
             ),
             const SizedBox(height: 12),
@@ -59,7 +44,7 @@ class RewardsBadgesScreen extends StatelessWidget {
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: allBadges.length,
+              itemCount: BadgeCatalog.all.length,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,
                 crossAxisSpacing: 12,
@@ -67,12 +52,12 @@ class RewardsBadgesScreen extends StatelessWidget {
                 childAspectRatio: 0.88,
               ),
               itemBuilder: (context, index) {
-                final badge = allBadges[index];
-                final earned = earnedBadgeNames.contains(badge['name']);
+                final badge = BadgeCatalog.all[index];
+                final earned = earnedBadgeNames.contains(badge.name);
 
                 return _BadgeTile(
-                  emoji: badge['emoji']!,
-                  name: badge['name']!,
+                  emoji: badge.emoji!,
+                  name: badge.name!,
                   earned: earned,
                 );
               },

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../data/badge_catalog.dart';
 import '../models/badge_award.dart';
 import '../models/skill_assessment.dart';
 import '../models/training_feedback.dart';
 import '../services/app_data_service.dart';
 import '../widgets/app_ui.dart';
+import '../data/repositories/training_feedback_repository.dart';
 
 class TrainingFeedbackScreen extends StatefulWidget {
   const TrainingFeedbackScreen({super.key});
@@ -33,16 +35,7 @@ class _TrainingFeedbackScreenState extends State<TrainingFeedbackScreen> {
 
   final rewardOptions = [25, 50, 75, 100];
 
-  final badgeOptions = const [
-    {'name': 'Focus Master', 'emoji': '🎯'},
-    {'name': 'Recovery Star', 'emoji': '⚡'},
-    {'name': 'Hard Worker', 'emoji': '🏋️'},
-    {'name': 'Match Winner', 'emoji': '🏆'},
-    {'name': 'Champion Mindset', 'emoji': '🌟'},
-    {'name': 'Streak Star', 'emoji': '💫'},
-    {'name': 'Rising Star', 'emoji': '🌱'},
-    {'name': 'Effort Star', 'emoji': '⭐'},
-  ];
+  final badgeOptions = BadgeCatalog.all;
 
   final improvedOptions = const [
     'Recovery to T',
@@ -73,105 +66,113 @@ class _TrainingFeedbackScreenState extends State<TrainingFeedbackScreen> {
     super.dispose();
   }
 
-  void _saveFeedback() {
-    AppDataService.saveOrReplaceTodayFeedback(
-      TrainingFeedback(
-        feedbackDate: DateTime.now(),
-        coachName: 'Coach Suraj',
-        rewardPoints: effectiveRewardPoints,
-        rating: 0,
-        improvedAreas: selectedImproved.toList(),
-        areasToImprove: selectedNeedsImprovement.toList(),
-        coachComments: commentsController.text.trim(),
-        badgeName: selectedBadgeName,
-        badgeEmoji: selectedBadgeEmoji,
-      ),
-    );
-
-    AppDataService.saveSkillAssessment(
-      SkillAssessment(
-        assessedAt: DateTime.now(),
-        footworkMovement: footworkMovement * 20,
-        recoveryToT: recoveryToT * 20,
-        shortAccuracy: shortAccuracy * 20,
-        backhandConsistency: backhandConsistency * 20,
-        forehandConsistency: forehandConsistency * 20,
-        matchAwareness: matchAwareness * 20,
-      ),
-    );
+  Future<void> _saveFeedback() async {
+   final assessment = SkillAssessment(
+    assessedAt: DateTime.now(),
+    footworkMovement: footworkMovement * 20,
+    recoveryToT: recoveryToT * 20,
+    shortAccuracy: shortAccuracy * 20,
+    backhandConsistency: backhandConsistency * 20,
+    forehandConsistency: forehandConsistency * 20,
+    matchAwareness: matchAwareness * 20,
+  );
+final feedback = TrainingFeedback(
+    feedbackDate: DateTime.now(),
+    coachName: 'Coach Suraj',
+    rewardPoints: effectiveRewardPoints,
+    improvedAreas: selectedImproved.toList(),
+    areasToImprove: selectedNeedsImprovement.toList(),
+    coachComments: commentsController.text.trim(),
+    badgeName: selectedBadgeName,
+    badgeEmoji: selectedBadgeEmoji,
+    skillAssessment: assessment,
+  );
+     AppDataService.saveOrReplaceTodayFeedback(feedback);
+  AppDataService.saveSkillAssessment(assessment);
+  await TrainingFeedbackRepository().saveFeedback(
+    childId: AppDataService.demoChildId,
+    feedback: feedback,
+  );
 
     if (selectedBadgeName != null && selectedBadgeEmoji != null) {
-      AppDataService.saveOrReplaceTodayBadge(
-        BadgeAward(
-          badgeName: selectedBadgeName!,
-          emoji: selectedBadgeEmoji!,
-          awardedBy: 'Coach Suraj',
-          awardedDate: DateTime.now(),
-          reason: commentsController.text.trim().isEmpty
-              ? 'Awarded for excellent training effort.'
-              : commentsController.text.trim(),
-        ),
-      );
-    }
+    AppDataService.saveOrReplaceTodayBadge(
+      BadgeAward(
+        badgeName: selectedBadgeName!,
+        emoji: selectedBadgeEmoji!,
+        awardedBy: 'Coach Suraj',
+        awardedDate: DateTime.now(),
+        reason: commentsController.text.trim().isEmpty
+            ? 'Awarded for excellent training effort.'
+            : commentsController.text.trim(),
+      ),
+    );
+  }
 
-    Navigator.pop(context, true);
+    if (!mounted) return;
+  Navigator.pop(context, true);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.cream,
-      resizeToAvoidBottomInset: true,
-      appBar: AppBar(
-        backgroundColor: AppColors.cream,
-        title: const Text('Give Feedback'),
+  backgroundColor: AppColors.cream,
+  resizeToAvoidBottomInset: true,
+  appBar: AppBar(
+    backgroundColor: AppColors.cream,
+    title: const Text('Give Feedback'),
+  ),
+  body: SafeArea(
+  child: ListView(
+    physics: const AlwaysScrollableScrollPhysics(),
+    padding: const EdgeInsets.fromLTRB(16, 12, 16, 150),
+    children: [
+      _studentHeader(context),
+      const SizedBox(height: 14),
+
+      _rewardPointsSection(),
+      const SizedBox(height: 14),
+
+      _badgeAwardSection(),
+      const SizedBox(height: 14),
+
+      _skillAssessmentSection(),
+      const SizedBox(height: 14),
+
+      _chipsSection(
+        title: 'What improved today?',
+        options: improvedOptions,
+        selected: selectedImproved,
       ),
-      body: SafeArea(
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 150),
-          children: [
-            _studentHeader(context),
-            const SizedBox(height: 14),
-            _rewardPointsSection(),
-            const SizedBox(height: 14),
-            _badgeAwardSection(),
-            const SizedBox(height: 14),
-            _skillAssessmentSection(),
-            const SizedBox(height: 14),
-            _chipsSection(
-              title: 'What improved today?',
-              options: improvedOptions,
-              selected: selectedImproved,
-            ),
-            const SizedBox(height: 14),
-            _chipsSection(
-              title: 'Focus next training',
-              options: needsImprovementOptions,
-              selected: selectedNeedsImprovement,
-            ),
-            const SizedBox(height: 14),
-            _commentsSection(),
-            const SizedBox(height: 40),
-          ],
+      const SizedBox(height: 14),
+
+      _chipsSection(
+        title: 'Focus next training',
+        options: needsImprovementOptions,
+        selected: selectedNeedsImprovement,
+      ),
+      const SizedBox(height: 14),
+
+      _commentsSection(),
+      const SizedBox(height: 40),
+    ],
+  ),
+),
+  bottomNavigationBar: SafeArea(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: ElevatedButton.icon(
+        onPressed: _saveFeedback,
+        icon: const Icon(Icons.check_rounded),
+        label: const Text('Save Feedback'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 16),
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: ElevatedButton.icon(
-            onPressed: _saveFeedback,
-            icon: const Icon(Icons.check_rounded),
-            label: const Text('Save Feedback'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-            ),
-          ),
-        ),
-      ),
-    );
+    ),
+  ),
+);
   }
 
   Widget _studentHeader(BuildContext context) {
@@ -218,7 +219,7 @@ class _TrainingFeedbackScreenState extends State<TrainingFeedbackScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CapsLabel(text: 'Reward Points Optional'),
+          const CapsLabel(text: 'Reward Points optional'),
           const SizedBox(height: 12),
           Row(
             children: rewardOptions.map((points) {
@@ -230,14 +231,14 @@ class _TrainingFeedbackScreenState extends State<TrainingFeedbackScreen> {
                   padding: const EdgeInsets.only(right: 8),
                   child: GestureDetector(
                     onTap: () {
-                      setState(() {
+                    setState(() {
                         if (selectedRewardPoints == points) {
-                          selectedRewardPoints = null;
+                        selectedRewardPoints = null;
                         } else {
-                          selectedRewardPoints = points;
-                          customPointsController.clear();
+                        selectedRewardPoints = points;
+                        customPointsController.clear();
                         }
-                      });
+                    });
                     },
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 14),
@@ -287,15 +288,6 @@ class _TrainingFeedbackScreenState extends State<TrainingFeedbackScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          const Text(
-            'Tap a selected point option again to clear it.',
-            style: TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
         ],
       ),
     );
@@ -315,27 +307,27 @@ class _TrainingFeedbackScreenState extends State<TrainingFeedbackScreen> {
             itemCount: badgeOptions.length,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 3,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              childAspectRatio: 0.92,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                childAspectRatio: 0.92,
             ),
             itemBuilder: (context, index) {
               final badge = badgeOptions[index];
-              final name = badge['name']!;
-              final emoji = badge['emoji']!;
+              final name = badge.name;
+              final emoji = badge.emoji;
               final selected = selectedBadgeName == name;
 
               return GestureDetector(
                 onTap: () {
-                  setState(() {
+                setState(() {
                     if (selectedBadgeName == name) {
-                      selectedBadgeName = null;
-                      selectedBadgeEmoji = null;
+                    selectedBadgeName = null;
+                    selectedBadgeEmoji = null;
                     } else {
-                      selectedBadgeName = name;
-                      selectedBadgeEmoji = emoji;
+                    selectedBadgeName = name;
+                    selectedBadgeEmoji = emoji;
                     }
-                  });
+                });
                 },
                 child: Container(
                   decoration: BoxDecoration(
@@ -360,7 +352,7 @@ class _TrainingFeedbackScreenState extends State<TrainingFeedbackScreen> {
                             children: [
                               Text(
                                 emoji,
-                                style: const TextStyle(fontSize: 24),
+                                style: const TextStyle(fontSize: 20),
                               ),
                               const SizedBox(height: 8),
                               Text(
@@ -369,7 +361,7 @@ class _TrainingFeedbackScreenState extends State<TrainingFeedbackScreen> {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w900,
                                 ),
                               ),
@@ -395,7 +387,7 @@ class _TrainingFeedbackScreenState extends State<TrainingFeedbackScreen> {
           ),
           const SizedBox(height: 8),
           const Text(
-            'Tap a badge to select. Tap again to remove.',
+            'Tap a badge to select',
             style: TextStyle(
               color: AppColors.textSecondary,
               fontSize: 12,
