@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../../models/training_plan.dart';
+import 'package:squash_journey/models/training_plan.dart';
 
 class TrainingPlanRepository {
   TrainingPlanRepository({

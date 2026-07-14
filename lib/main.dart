@@ -1,11 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-import 'firebase_options.dart';
-import 'screens/role_selector_screen.dart';
-import 'widgets/app_ui.dart';
-import 'screens/login_screen.dart';
-import 'screens/auth_gate_screen.dart';
+import 'package:squash_journey/firebase_options.dart';
+import 'package:squash_journey/screens/shared/auth/role_selector_screen.dart';
+import 'package:squash_journey/widgets/shared/app_ui.dart';
+import 'package:squash_journey/screens/shared/auth/login_screen.dart';
+import 'package:squash_journey/screens/shared/auth/auth_gate_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

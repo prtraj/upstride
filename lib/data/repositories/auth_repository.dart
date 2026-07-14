@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-import '../../models/app_user.dart';
+import 'package:squash_journey/models/app_user.dart';
 
 class AuthRepository {
   final FirebaseAuth _auth = FirebaseAuth.instance;

@@ -1,13 +1,13 @@
-import '../data/repositories/training_plan_repository.dart';
-import '../models/badge_award.dart';
-import '../models/champion_level.dart';
-import '../models/journal_item.dart';
-import '../models/kid_reflection.dart';
-import '../models/match_result.dart';
-import '../models/skill_assessment.dart';
-import '../models/training_feedback.dart';
-import '../models/training_goal.dart';
-import '../models/training_plan.dart';
+import 'package:squash_journey/data/repositories/training_plan_repository.dart';
+import 'package:squash_journey/models/badge_award.dart';
+import 'package:squash_journey/models/champion_level.dart';
+import 'package:squash_journey/models/journal_item.dart';
+import 'package:squash_journey/models/kid_reflection.dart';
+import 'package:squash_journey/models/match_result.dart';
+import 'package:squash_journey/models/skill_assessment.dart';
+import 'package:squash_journey/models/training_feedback.dart';
+import 'package:squash_journey/models/training_goal.dart';
+import 'package:squash_journey/models/training_plan.dart';
 
 class AppDataService {
   static const String demoChildId = 'praneetha_demo';
@@ -196,7 +196,7 @@ class AppDataService {
   }
 
   static int get matchWins {
-    return matchResults.where((m) => m.result == 'Won').length;
+    return matchResults.where((m) => m.isMatchWon).length;
   }
 
   static bool get hasReachedQuarterFinalsInSrfi {

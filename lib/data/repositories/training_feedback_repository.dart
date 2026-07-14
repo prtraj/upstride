@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../../models/training_feedback.dart';
-import '../../models/skill_assessment.dart';
+import 'package:squash_journey/models/training_feedback.dart';
+import 'package:squash_journey/models/skill_assessment.dart';
 
 class TrainingFeedbackRepository {
   TrainingFeedbackRepository({
