@@ -63,4 +63,4 @@ coverage/
 *.apk
 firebase-debug.log
 build/
-.dart_tool/
+.dart_tool/*.zip
