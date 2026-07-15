@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/data/repositories/auth_repository.dart';
-import 'package:squash_journey/screens/coach/dashboard/coach_dashboard_screen.dart';
-import 'package:squash_journey/screens/kid/dashboard/kid_dashboard_screen.dart';
-import 'package:squash_journey/screens/shared/auth/login_screen.dart';
+import 'package:upstride/data/repositories/auth_repository.dart';
+import 'package:upstride/screens/coach/dashboard/coach_dashboard_screen.dart';
+import 'package:upstride/screens/kid/dashboard/kid_dashboard_screen.dart';
+import 'package:upstride/screens/shared/auth/login_screen.dart';
 
 class AuthGateScreen extends StatefulWidget {
   const AuthGateScreen({super.key});

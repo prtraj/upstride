@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import 'package:squash_journey/models/opponent.dart';
+import 'package:upstride/models/opponent.dart';
 
 class OpponentRepository {
   OpponentRepository({FirebaseFirestore? firestore})

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:squash_journey/models/kid_reflection.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
+import 'package:upstride/models/kid_reflection.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
 
 class KidReflectionDetailScreen extends StatelessWidget {
   const KidReflectionDetailScreen({

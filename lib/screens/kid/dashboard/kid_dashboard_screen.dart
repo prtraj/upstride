@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/data/repositories/auth_repository.dart';
-import 'package:squash_journey/models/training_plan.dart';
-import 'package:squash_journey/services/app_data_service.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
-import 'package:squash_journey/widgets/shared/champion_progress_card.dart';
-import 'package:squash_journey/widgets/kid/coach_praise_card.dart';
-import 'package:squash_journey/widgets/kid/kid_bottom_nav.dart';
-import 'package:squash_journey/widgets/shared/reflection_summary_card.dart';
-import 'package:squash_journey/widgets/kid/upcoming_training_compact_card.dart';
-import 'package:squash_journey/widgets/kid/latest_badge_card.dart';
-import 'package:squash_journey/screens/kid/progress/champion_progress_detail_screen.dart';
-import 'package:squash_journey/screens/kid/progress/journey_screen.dart';
-import 'package:squash_journey/screens/kid/reflection/kid_reflection_screen.dart';
-import 'package:squash_journey/screens/kid/badges/rewards_badges_screen.dart';
-import 'package:squash_journey/screens/kid/feedback/training_feedback_detail_screen.dart';
-import 'package:squash_journey/screens/shared/training/training_plan_detail_screen.dart';
-import 'package:squash_journey/models/kid_reflection.dart';
-import 'package:squash_journey/models/training_feedback.dart';
-import 'package:squash_journey/data/repositories/kid_reflection_repository.dart';
-import 'package:squash_journey/data/repositories/training_feedback_repository.dart';
-import 'package:squash_journey/services/journey_stats_service.dart';
+import 'package:upstride/data/repositories/auth_repository.dart';
+import 'package:upstride/models/training_plan.dart';
+import 'package:upstride/services/app_data_service.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
+import 'package:upstride/widgets/shared/champion_progress_card.dart';
+import 'package:upstride/widgets/kid/coach_praise_card.dart';
+import 'package:upstride/widgets/kid/kid_bottom_nav.dart';
+import 'package:upstride/widgets/shared/reflection_summary_card.dart';
+import 'package:upstride/widgets/kid/upcoming_training_compact_card.dart';
+import 'package:upstride/widgets/kid/latest_badge_card.dart';
+import 'package:upstride/screens/kid/progress/champion_progress_detail_screen.dart';
+import 'package:upstride/screens/kid/progress/journey_screen.dart';
+import 'package:upstride/screens/kid/reflection/kid_reflection_screen.dart';
+import 'package:upstride/screens/kid/badges/rewards_badges_screen.dart';
+import 'package:upstride/screens/kid/feedback/training_feedback_detail_screen.dart';
+import 'package:upstride/screens/shared/training/training_plan_detail_screen.dart';
+import 'package:upstride/models/kid_reflection.dart';
+import 'package:upstride/models/training_feedback.dart';
+import 'package:upstride/data/repositories/kid_reflection_repository.dart';
+import 'package:upstride/data/repositories/training_feedback_repository.dart';
+import 'package:upstride/services/journey_stats_service.dart';
 
 class KidDashboardScreen extends StatefulWidget {
   const KidDashboardScreen({super.key});

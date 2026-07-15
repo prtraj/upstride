@@ -1,4 +1,4 @@
-package com.example.squash_journey
+package com.upstride.app
 
 import io.flutter.embedding.android.FlutterActivity
 

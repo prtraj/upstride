@@ -29,4 +29,4 @@ lib/
         └── feedback/
 ```
 
-All internal Dart imports were converted to `package:squash_journey/...` imports so moving files does not break relative paths.
+All internal Dart imports were converted to `package:upstride/...` imports so moving files does not break relative paths.

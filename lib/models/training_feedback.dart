@@ -1,4 +1,4 @@
-import 'package:squash_journey/models/skill_assessment.dart';
+import 'package:upstride/models/skill_assessment.dart';
 
 class TrainingFeedback {
   final DateTime feedbackDate;

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/data/repositories/auth_repository.dart';
-import 'package:squash_journey/screens/coach/dashboard/coach_dashboard_screen.dart';
-import 'package:squash_journey/screens/kid/dashboard/kid_dashboard_screen.dart';
+import 'package:upstride/data/repositories/auth_repository.dart';
+import 'package:upstride/screens/coach/dashboard/coach_dashboard_screen.dart';
+import 'package:upstride/screens/kid/dashboard/kid_dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

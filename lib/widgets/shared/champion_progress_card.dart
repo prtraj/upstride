@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/data/champion_catalog.dart';
-import 'package:squash_journey/models/training_plan.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
+import 'package:upstride/data/champion_catalog.dart';
+import 'package:upstride/models/training_plan.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
 
 class ChampionProgressCard extends StatelessWidget {
   const ChampionProgressCard({

@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/data/repositories/auth_repository.dart';
-import 'package:squash_journey/services/app_data_service.dart';
-import 'package:squash_journey/services/journey_stats_service.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
-import 'package:squash_journey/widgets/shared/training_date_badge.dart';
-import 'package:squash_journey/screens/kid/progress/champion_progress_detail_screen.dart';
-import 'package:squash_journey/screens/coach/training/goal_setting_screen.dart';
-import 'package:squash_journey/screens/kid/journal/journal_screen.dart';
-import 'package:squash_journey/screens/coach/feedback/kid_reflection_detail_screen.dart';
-import 'package:squash_journey/screens/coach/matches/match_result_screen.dart';
-import 'package:squash_journey/screens/coach/progress/progress_screen.dart';
-import 'package:squash_journey/screens/coach/feedback/training_feedback_screen.dart';
-import 'package:squash_journey/screens/coach/training/training_plan_history_screen.dart';
-import 'package:squash_journey/screens/coach/training/training_plan_screen.dart';
+import 'package:upstride/data/repositories/auth_repository.dart';
+import 'package:upstride/services/app_data_service.dart';
+import 'package:upstride/services/journey_stats_service.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
+import 'package:upstride/widgets/shared/training_date_badge.dart';
+import 'package:upstride/screens/kid/progress/champion_progress_detail_screen.dart';
+import 'package:upstride/screens/coach/training/goal_setting_screen.dart';
+import 'package:upstride/screens/kid/journal/journal_screen.dart';
+import 'package:upstride/screens/coach/feedback/kid_reflection_detail_screen.dart';
+import 'package:upstride/screens/coach/matches/match_result_screen.dart';
+import 'package:upstride/screens/coach/progress/progress_screen.dart';
+import 'package:upstride/screens/coach/feedback/training_feedback_screen.dart';
+import 'package:upstride/screens/coach/training/training_plan_history_screen.dart';
+import 'package:upstride/screens/coach/training/training_plan_screen.dart';
 
 class CoachDashboardScreen extends StatefulWidget {
   const CoachDashboardScreen({super.key});

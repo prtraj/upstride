@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/models/training_plan.dart';
-import 'package:squash_journey/services/app_data_service.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
-import 'package:squash_journey/widgets/shared/training_date_badge.dart';
-import 'package:squash_journey/screens/shared/training/training_plan_detail_screen.dart';
+import 'package:upstride/models/training_plan.dart';
+import 'package:upstride/services/app_data_service.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
+import 'package:upstride/widgets/shared/training_date_badge.dart';
+import 'package:upstride/screens/shared/training/training_plan_detail_screen.dart';
 
 class TrainingPlanHistoryScreen extends StatefulWidget {
   const TrainingPlanHistoryScreen({super.key});

@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import 'package:squash_journey/models/match_result.dart';
+import 'package:upstride/models/match_result.dart';
 
 class MatchRepository {
   MatchRepository({

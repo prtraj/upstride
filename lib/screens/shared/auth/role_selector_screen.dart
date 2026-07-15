@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
-import 'package:squash_journey/screens/kid/dashboard/kid_dashboard_screen.dart';
-import 'package:squash_journey/screens/coach/dashboard/coach_dashboard_screen.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
+import 'package:upstride/screens/kid/dashboard/kid_dashboard_screen.dart';
+import 'package:upstride/screens/coach/dashboard/coach_dashboard_screen.dart';
 
 class RoleSelectorScreen extends StatelessWidget {
   const RoleSelectorScreen({super.key});

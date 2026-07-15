@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/data/champion_catalog.dart';
-import 'package:squash_journey/services/app_data_service.dart';
-import 'package:squash_journey/services/journey_stats_service.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
+import 'package:upstride/data/champion_catalog.dart';
+import 'package:upstride/services/app_data_service.dart';
+import 'package:upstride/services/journey_stats_service.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
 
 class ChampionProgressDetailScreen extends StatefulWidget {
   const ChampionProgressDetailScreen({super.key});

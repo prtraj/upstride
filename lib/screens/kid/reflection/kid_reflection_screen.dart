@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/models/kid_reflection.dart';
-import 'package:squash_journey/services/app_data_service.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
-import 'package:squash_journey/data/repositories/kid_reflection_repository.dart';
+import 'package:upstride/models/kid_reflection.dart';
+import 'package:upstride/services/app_data_service.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
+import 'package:upstride/data/repositories/kid_reflection_repository.dart';
 
 class KidReflectionScreen extends StatefulWidget {
   const KidReflectionScreen({super.key});

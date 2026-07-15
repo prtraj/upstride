@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/data/badge_catalog.dart';
-import 'package:squash_journey/models/training_feedback.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
-import 'package:squash_journey/screens/kid/feedback/training_feedback_detail_screen.dart';
+import 'package:upstride/data/badge_catalog.dart';
+import 'package:upstride/models/training_feedback.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
+import 'package:upstride/screens/kid/feedback/training_feedback_detail_screen.dart';
 
 class BadgeHistoryDetailScreen extends StatelessWidget {
   const BadgeHistoryDetailScreen({

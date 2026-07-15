@@ -1,13 +1,13 @@
-import 'package:squash_journey/data/repositories/training_plan_repository.dart';
-import 'package:squash_journey/models/badge_award.dart';
-import 'package:squash_journey/models/champion_level.dart';
-import 'package:squash_journey/models/journal_item.dart';
-import 'package:squash_journey/models/kid_reflection.dart';
-import 'package:squash_journey/models/match_result.dart';
-import 'package:squash_journey/models/skill_assessment.dart';
-import 'package:squash_journey/models/training_feedback.dart';
-import 'package:squash_journey/models/training_goal.dart';
-import 'package:squash_journey/models/training_plan.dart';
+import 'package:upstride/data/repositories/training_plan_repository.dart';
+import 'package:upstride/models/badge_award.dart';
+import 'package:upstride/models/champion_level.dart';
+import 'package:upstride/models/journal_item.dart';
+import 'package:upstride/models/kid_reflection.dart';
+import 'package:upstride/models/match_result.dart';
+import 'package:upstride/models/skill_assessment.dart';
+import 'package:upstride/models/training_feedback.dart';
+import 'package:upstride/models/training_goal.dart';
+import 'package:upstride/models/training_plan.dart';
 
 class AppDataService {
   static const String demoChildId = 'praneetha_demo';

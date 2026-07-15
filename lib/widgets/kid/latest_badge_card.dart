@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/models/training_feedback.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
+import 'package:upstride/models/training_feedback.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
 
 class LatestBadgeCard extends StatelessWidget {
   const LatestBadgeCard({

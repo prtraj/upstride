@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:squash_journey/models/training_plan.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
-import 'package:squash_journey/widgets/coach/summary_stat.dart';
+import 'package:upstride/models/training_plan.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
+import 'package:upstride/widgets/coach/summary_stat.dart';
 
 
 

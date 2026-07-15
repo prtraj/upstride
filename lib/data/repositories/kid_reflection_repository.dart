@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import 'package:squash_journey/models/kid_reflection.dart';
+import 'package:upstride/models/kid_reflection.dart';
 
 class KidReflectionRepository {
   KidReflectionRepository({

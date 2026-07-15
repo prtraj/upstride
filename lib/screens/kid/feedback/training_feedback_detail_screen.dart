@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/models/training_feedback.dart';
-import 'package:squash_journey/models/skill_assessment.dart';
-import 'package:squash_journey/services/app_data_service.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
+import 'package:upstride/models/training_feedback.dart';
+import 'package:upstride/models/skill_assessment.dart';
+import 'package:upstride/services/app_data_service.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
 
 class TrainingFeedbackDetailScreen extends StatelessWidget {
   const TrainingFeedbackDetailScreen({

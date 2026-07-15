@@ -1,9 +1,9 @@
-import 'package:squash_journey/data/repositories/match_repository.dart';
-import 'package:squash_journey/data/repositories/training_feedback_repository.dart';
-import 'package:squash_journey/models/champion_level.dart';
-import 'package:squash_journey/models/match_result.dart';
-import 'package:squash_journey/models/training_feedback.dart';
-import 'package:squash_journey/services/app_data_service.dart';
+import 'package:upstride/data/repositories/match_repository.dart';
+import 'package:upstride/data/repositories/training_feedback_repository.dart';
+import 'package:upstride/models/champion_level.dart';
+import 'package:upstride/models/match_result.dart';
+import 'package:upstride/models/training_feedback.dart';
+import 'package:upstride/services/app_data_service.dart';
 
 class JourneyStats {
   final int totalRewardPoints;

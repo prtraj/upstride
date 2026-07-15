@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:squash_journey/models/badge_award.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
+import 'package:upstride/models/badge_award.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
 
 class BadgeDetailScreen extends StatelessWidget {
   const BadgeDetailScreen({

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/data/badge_catalog.dart';
-import 'package:squash_journey/data/repositories/training_feedback_repository.dart';
-import 'package:squash_journey/models/training_feedback.dart';
-import 'package:squash_journey/services/app_data_service.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
-import 'package:squash_journey/screens/kid/badges/badge_history_detail_screen.dart';
+import 'package:upstride/data/badge_catalog.dart';
+import 'package:upstride/data/repositories/training_feedback_repository.dart';
+import 'package:upstride/models/training_feedback.dart';
+import 'package:upstride/services/app_data_service.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
+import 'package:upstride/screens/kid/badges/badge_history_detail_screen.dart';
 
 enum _BadgeView {
   earned,

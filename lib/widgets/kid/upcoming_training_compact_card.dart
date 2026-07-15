@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:squash_journey/models/training_plan.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
+import 'package:upstride/models/training_plan.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
 
 class UpcomingTrainingCompactCard extends StatelessWidget {
   const UpcomingTrainingCompactCard({

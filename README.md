@@ -1,4 +1,4 @@
-# squash_journey
+# upstride
 
 A new Flutter project.
 

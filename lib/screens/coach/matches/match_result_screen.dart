@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:squash_journey/models/match_result.dart';
-import 'package:squash_journey/models/opponent.dart';
-import 'package:squash_journey/data/repositories/match_repository.dart';
-import 'package:squash_journey/data/repositories/opponent_repository.dart';
-import 'package:squash_journey/services/app_data_service.dart';
-import 'package:squash_journey/widgets/shared/app_ui.dart';
+import 'package:upstride/models/match_result.dart';
+import 'package:upstride/models/opponent.dart';
+import 'package:upstride/data/repositories/match_repository.dart';
+import 'package:upstride/data/repositories/opponent_repository.dart';
+import 'package:upstride/services/app_data_service.dart';
+import 'package:upstride/widgets/shared/app_ui.dart';
 
 class MatchResultScreen extends StatefulWidget {
   const MatchResultScreen({super.key});
